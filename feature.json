@@ -1,0 +1,32 @@
+{
+  "package_type": "core-platform-feature",
+  "name": "d300_reader",
+  "version": "0.1.0",
+  "enabled": true,
+  "display_name": "d300 讀取",
+  "core_compatibility": {
+    "min_version": "0.24.2"
+  },
+  "backend": {
+    "django_app": {
+      "source_package": ".backend"
+    },
+    "permissions": {
+      "module": ".backend.permissions"
+    }
+  },
+  "frontend": {
+    "entry": "frontend/index.js"
+  },
+  "docker": {
+    "ports": []
+  },
+  "workers": [
+    {
+      "name": "d300_reader",
+      "module": ".backend.workers.d300_generator",
+      "restart": true
+    }
+  ],
+  "services": []
+}
